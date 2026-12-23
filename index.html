@@ -1,111 +1,29 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b14">
-<title>NFC Studio para Android</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b14"><title>NFC Studio para Android</title>
 <style>
-:root{color-scheme:dark;--bg:#080b14;--panel:#111827;--panel2:#0d1422;--line:#253149;--text:#eef3ff;--muted:#91a0b9;--blue:#69a7ff;--cyan:#62e5df;--danger:#ff7888}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#19335c 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.3px;font-size:19px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#3179e8,#57e0dc);display:grid;place-items:center;color:#07101d;font-size:20px}
-.pill{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--muted);font-size:12px}.hero{text-align:center;padding:30px 12px 25px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:12px 0}.hero p{max-width:590px;margin:0 auto;color:var(--muted)}
-.scan-card,.card{background:linear-gradient(160deg,#141f33,#0d1421);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 60px #0005}.scan-card{max-width:640px;margin:0 auto 18px;text-align:center}.nfc-orb{width:126px;height:126px;margin:5px auto 18px;border-radius:50%;display:grid;place-items:center;border:1px solid #4779bb;background:radial-gradient(circle,#173b68,#0b1628 70%);box-shadow:0 0 0 12px #3979c51a,0 0 45px #398bff33;color:#8dc4ff;font-size:48px}
-h2{font-size:18px;margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 5px}
-button{border:0;border-radius:12px;padding:12px 17px;font:700 14px system-ui;cursor:pointer;background:linear-gradient(135deg,#70b2ff,#56e1d8);color:#06111e}button.secondary{background:#1b2940;color:#dce8fb;border:1px solid #30415e}button:disabled{opacity:.45;cursor:not-allowed}
-.status{margin-top:13px;font-size:13px;color:var(--muted);min-height:20px}.notice{max-width:640px;margin:0 auto 22px;padding:14px 16px;border:1px solid #745b2d;background:#33281766;border-radius:14px;color:#f1d8a4;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.card h2{margin-bottom:14px}.field{display:grid;gap:6px;margin:12px 0;text-align:left}label{font-size:12px;color:#b9c6dc}input,textarea,select{width:100%;border:1px solid #30415e;border-radius:10px;background:#090f1b;color:var(--text);padding:11px 12px;font:14px system-ui}textarea{min-height:92px;resize:vertical}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#080e19;border:1px solid var(--line);padding:13px;border-radius:12px;color:#dce8fb;font-size:13px;min-height:65px}.history{display:grid;gap:9px}.history-item{padding:11px 12px;background:#0a1220;border:1px solid var(--line);border-radius:12px}.history-item strong{display:block;font-size:13px}.history-item span{font-size:11px;color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:10px 0}.foot{margin-top:22px;text-align:center;color:#71819d;font-size:11px}
-@media(max-width:680px){.grid{grid-template-columns:1fr}.wrap{padding:18px 13px 45px}.hero{padding-top:18px}.scan-card,.card{padding:18px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header class="top"><div class="brand"><div class="logo">⌁</div>NFC STUDIO</div><div class="pill">ANDROID · CHROME · NFC</div></header>
-<section class="hero"><div class="eyebrow">Conecta el mundo físico</div><h1>Tu lector NFC,<br>en una sola pantalla.</h1><p>Lee etiquetas compatibles, consulta sus registros y escribe información NDEF cuando el navegador y el dispositivo lo permitan.</p></section>
-<div class="notice" id="compat"><b>Compatibilidad:</b> comprobando soporte NFC del navegador…</div>
-<section class="scan-card">
-  <div class="nfc-orb">⌁</div><h2>Listo para escanear</h2><p class="muted small">Pulsa iniciar y acerca la etiqueta NFC a la parte trasera del dispositivo.</p>
-  <div class="actions"><button id="scanBtn">⌁ &nbsp; Iniciar lectura NFC</button><button class="secondary" id="stopBtn" disabled>Detener</button></div>
-  <div class="status" id="status" role="status" aria-live="polite">Esperando a que inicies una lectura.</div>
-</section>
+:root{color-scheme:dark;--bg:#080b14;--panel:#111827;--line:#253149;--text:#eef3ff;--muted:#91a0b9;--blue:#69a7ff;--cyan:#62e5df}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#19335c 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}.brand{font-size:20px;font-weight:800}.hero{text-align:center;padding:32px 10px}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.08}.muted{color:var(--muted)}.notice,.card{border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(160deg,#141f33,#0d1421);margin:14px 0}.notice{border-color:#745b2d;color:#f1d8a4;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card h2{margin:0 0 8px;font-size:19px}label{display:block;color:#b9c6dc;font-size:12px;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid #30415e;border-radius:10px;background:#090f1b;color:var(--text);padding:11px;font:14px system-ui}textarea{min-height:88px;resize:vertical}button{border:0;border-radius:11px;padding:12px 16px;margin:10px 6px 0 0;font-weight:700;background:linear-gradient(135deg,#70b2ff,#56e1d8);color:#06111e;cursor:pointer}button.secondary{background:#1b2940;color:#dce8fb;border:1px solid #30415e}.status,.result{margin-top:12px;padding:12px;border-radius:10px;background:#080e19;border:1px solid var(--line);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:40px}.history-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.history-item small{display:block;color:var(--muted)}footer{text-align:center;color:#71819d;font-size:11px;margin-top:24px}@media(max-width:680px){.grid{grid-template-columns:1fr}.wrap{padding:18px 13px}}
+</style></head><body><main class="wrap">
+<div class="brand">⌁ NFC STUDIO <span class="muted" style="font-size:12px">ANDROID</span></div>
+<header class="hero"><div style="color:var(--cyan);letter-spacing:2px;font-size:11px;font-weight:800">CONECTA EL MUNDO FÍSICO</div><h1>Tu lector NFC,<br>en una sola pantalla.</h1><p class="muted">Lee etiquetas, revisa su contenido, escribe registros NDEF y comparte información con otros móviles.</p></header>
+<div class="notice" id="compat"><b>Compatibilidad:</b> Android, Chrome, NFC activado y conexión HTTPS. Web NFC no permite comunicación NFC directa entre dos teléfonos.</div>
 <div class="grid">
-<section class="card"><h2>Última lectura</h2><p class="muted small">Tipo de etiqueta y contenido encontrado.</p><div id="tagType" class="pill" style="display:inline-block;margin:4px 0 12px">Sin etiqueta</div><div class="result" id="readout">Todavía no hay datos. Inicia una lectura NFC compatible.</div></section>
-<section class="card"><h2>Escribir en una etiqueta</h2><p class="muted small">Crea un registro NDEF de texto o URL. La etiqueta debe admitir escritura.</p>
-<div class="field"><label for="recordType">Tipo de contenido</label><select id="recordType"><option value="url">Enlace (URL)</option><option value="text">Texto</option></select></div>
-<div class="field"><label for="payload">Contenido que quieres guardar</label><textarea id="payload" placeholder="https://ejemplo.com o escribe tu texto…"></textarea></div>
-<button id="writeBtn">Escribir etiqueta NFC</button><div class="status" id="writeStatus"></div>
-</section>
-<section class="card" style="grid-column:1/-1"><div class="row"><div><h2>Historial de lecturas</h2><p class="muted small">Se guarda localmente en este navegador.</p></div><button class="secondary" id="clearBtn" style="flex:0 0 auto">Borrar historial</button></div><div class="history" id="history"><div class="empty">Aún no hay lecturas guardadas.</div></div></section>
-</div>
-<div class="foot">NFC Studio para Android · Recomendado: Google Chrome actualizado, NFC activado y conexión HTTPS. El historial se guarda en este dispositivo.</div>
-</div>
+<section class="card"><h2>⌕ Leer etiqueta NFC</h2><p class="muted">Inicia el escaneo y acerca una etiqueta compatible.</p><button id="scan">Iniciar lectura</button><button class="secondary" id="stop">Detener</button><div class="status" id="readStatus">Esperando para escanear.</div><div class="result" id="readResult">Todavía no hay datos.</div></section>
+<section class="card"><h2>✎ Escribir etiqueta</h2><p class="muted">Graba un texto o enlace en una etiqueta compatible y regrabable.</p><label for="kind">Tipo de contenido</label><select id="kind"><option value="url">Enlace web</option><option value="text">Texto</option></select><label for="payload">Contenido</label><textarea id="payload" placeholder="https://ejemplo.com o escribe tu texto"></textarea><button id="write">Escribir en etiqueta</button><div class="status" id="writeStatus">Prepara una etiqueta NFC.</div></section>
+<section class="card"><h2>➤ Enviar a otro móvil</h2><p class="muted">Comparte mediante el menú de Android. Quick Share aparecerá si está disponible en el dispositivo.</p><label for="shareText">Texto o enlace</label><textarea id="shareText" placeholder="Escribe algo para compartir…"></textarea><button id="share">Compartir</button><button class="secondary" id="copy">Copiar</button><div class="status" id="shareStatus">Elige el contenido que quieres enviar.</div></section>
+<section class="card"><h2>◷ Historial de lecturas</h2><p class="muted">Se guarda localmente en este navegador.</p><div id="history">Todavía no hay lecturas.</div><button class="secondary" id="clear">Borrar historial</button></section>
+</div><footer>NFC Studio · Se requiere permiso del navegador. La disponibilidad de NFC depende del móvil y del navegador.</footer></main>
 <script>
-(() => {
- const $=id=>document.getElementById(id);
- let reader=null, controller=null;
- const KEY='nfc-studio-history-v1';
- const supported='NDEFReader' in window && window.isSecureContext;
- const history=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}};
- const saveHistory=items=>{try{localStorage.setItem(KEY,JSON.stringify(items.slice(0,30)))}catch{}};
- const setStatus=(msg)=>$('status').textContent=msg;
- const classify=records=>{
-   const types=[...new Set(records.map(r=>r.recordType||'desconocido'))];
-   if(records.some(r=>r.recordType==='url'||r.recordType==='absolute-url')) return 'Etiqueta NDEF · URL';
-   if(records.some(r=>r.recordType==='text')) return 'Etiqueta NDEF · Texto';
-   if(records.some(r=>r.recordType==='mime')) return 'Etiqueta NDEF · MIME';
-   return 'Etiqueta NDEF · '+types.join(', ');
- };
- const decodeRecord=r=>{
-   try{
-    if(r.recordType==='text'){const d=new TextDecoder(r.encoding||'utf-8').decode(r.data);return 'Texto: '+d}
-    if(r.recordType==='url'||r.recordType==='absolute-url'){return 'URL: '+new TextDecoder().decode(r.data)}
-    if(r.recordType==='empty')return 'Registro vacío';
-    if(r.recordType==='mime')return 'MIME ('+r.mediaType+'): '+new TextDecoder().decode(r.data);
-    if(r.recordType==='smart-poster')return 'Smart Poster (registro NDEF)';
-    return r.recordType+': '+new TextDecoder().decode(r.data);
-   }catch{return r.recordType+' (contenido binario)'}
- };
- const renderHistory=()=>{
-  const items=history();$('history').innerHTML='';
-  if(!items.length){$('history').innerHTML='<div class="empty">Aún no hay lecturas guardadas.</div>';return}
-  items.forEach(item=>{const el=document.createElement('div');el.className='history-item';const title=document.createElement('strong');title.textContent=item.type;const detail=document.createElement('span');detail.textContent=item.time+' · '+item.summary;el.append(title,detail);$('history').append(el)});
- };
- const addHistory=(type,summary)=>{
-  const items=history();items.unshift({type,summary,time:new Date().toLocaleString()});saveHistory(items);renderHistory();
- };
- const secureMessage='Para usar NFC Studio necesitas Android, Google Chrome, NFC activado y abrir esta página mediante HTTPS.';
- if(!window.isSecureContext){$('compat').innerHTML='<b>Conexión no segura:</b> '+secureMessage}
- else if(!supported){$('compat').innerHTML='<b>Este navegador no ofrece Web NFC. Abre NFC Studio en Google Chrome desde un móvil Android compatible con NFC y utiliza una conexión HTTPS.'}
- else{$('compat').innerHTML='<b>Web NFC disponible.</b> En Android + Chrome, permite el acceso cuando el navegador lo solicite y acerca una etiqueta NDEF.'}
- $('scanBtn').addEventListener('click',async()=>{
-  if(!supported){setStatus('Web NFC no está disponible. Abre esta página en Google Chrome en un Android con NFC.');return}
-  try{
-   controller=new AbortController();reader=new NDEFReader();
-   await reader.scan({signal:controller.signal});
-   $('scanBtn').disabled=true;$('stopBtn').disabled=false;setStatus('Escuchando… acerca una etiqueta NFC.');
-   reader.onreading=event=>{
-    const records=[...event.message.records], lines=records.map(decodeRecord);
-    const type=classify(records), summary=lines.join(' | ')||'Sin registros legibles';
-    $('tagType').textContent=type;$('readout').textContent=summary;
-    addHistory(type,summary.slice(0,180));setStatus('Etiqueta leída correctamente.');
-   };
-   reader.onreadingerror=()=>setStatus('No se pudo leer la etiqueta. Prueba acercándola de nuevo.');
-  }catch(e){setStatus(e.name==='NotAllowedError'?'Permiso NFC denegado.':e.message||'No se pudo iniciar NFC.')}
- });
- $('stopBtn').addEventListener('click',()=>{if(controller)controller.abort();controller=null;$('scanBtn').disabled=false;$('stopBtn').disabled=true;setStatus('Lectura detenida.')});
- $('writeBtn').addEventListener('click',async()=>{
-  const value=$('payload').value.trim(),kind=$('recordType').value;
-  $('writeStatus').textContent='';
-  if(!value){$('writeStatus').textContent='Escribe primero el contenido.';return}
-  if(!supported){$('writeStatus').textContent='Web NFC no está disponible en este navegador. En iPhone/Safari no se puede escribir NFC desde una web.';return}
-  try{
-   if(kind==='url'&&!/^https?:\/\//i.test(value))throw new Error('Introduce una URL que empiece por https:// o http://');
-   const writer=new NDEFReader();
-   await writer.write(kind==='url'?{records:[{recordType:'url',data:value}]}:{records:[{recordType:'text',data:value}]});
-   $('writeStatus').textContent='¡Etiqueta escrita correctamente!';addHistory('Escritura · '+(kind==='url'?'URL':'Texto'),value.slice(0,180));
-  }catch(e){$('writeStatus').textContent=e.message||'No se pudo escribir. Comprueba que la etiqueta admita escritura.'}
- });
- $('clearBtn').addEventListener('click',()=>{if(confirm('¿Borrar todo el historial guardado en este navegador?')){saveHistory([]);renderHistory()}});
- renderHistory();
-})();
-</script>
-</body></html>
+const $=id=>document.getElementById(id);let reader=null,controller=null;const ok='NDEFReader'in window&&window.isSecureContext;
+function msg(id,t){$(id).textContent=t}
+function history(){try{return JSON.parse(localStorage.getItem('nfc-studio-history')||'[]')}catch{return[]}}
+function add(type,value){let a=history();a.unshift({type,value,time:new Date().toLocaleString()});localStorage.setItem('nfc-studio-history',JSON.stringify(a.slice(0,20)));render()}
+function render(){const a=history();$('history').innerHTML='';if(!a.length){$('history').textContent='Todavía no hay lecturas.';return}a.forEach(x=>{const d=document.createElement('div');d.className='history-item';const b=document.createElement('b');b.textContent=x.type;const p=document.createElement('div');p.textContent=x.value;const s=document.createElement('small');s.textContent=x.time;d.append(b,p,s);$('history').append(d)})}
+function decode(r){try{if(r.recordType==='text'){const t=new TextDecoder(r.encoding||'utf-8').decode(r.data),n=r.data.getUint8(0)&63;return t.slice(1+n)}if(r.recordType==='url'||r.recordType==='absolute-url')return new TextDecoder().decode(r.data);if(r.recordType==='mime')return new TextDecoder().decode(r.data);return r.recordType+' ('+r.data.byteLength+' bytes)'}catch{return r.recordType+' (contenido no interpretable)'}}
+if(!ok){msg('compat','Para leer y escribir: usa Chrome en Android compatible con NFC, activa NFC y abre esta página mediante HTTPS. Safari/iPhone no ofrece Web NFC.')}
+$('scan').onclick=async()=>{if(!ok){msg('readStatus','Web NFC no está disponible en este navegador/contexto.');return}try{controller=new AbortController();reader=new NDEFReader();await reader.scan({signal:controller.signal});msg('readStatus','Escaneando… acerca una etiqueta.');$('scan').disabled=true;reader.onreading=e=>{const lines=[...e.message.records].map(r=>r.recordType+': '+decode(r));const out=lines.join('\n')||'Etiqueta detectada sin registros.';msg('readResult',out);msg('readStatus','Etiqueta leída correctamente.');add('Etiqueta NFC',out)};reader.onreadingerror=()=>msg('readStatus','No se pudo leer la etiqueta. Inténtalo otra vez.')}catch(e){msg('readStatus',e.name+': '+e.message)}};
+$('stop').onclick=()=>{if(controller)controller.abort();controller=null;$('scan').disabled=false;msg('readStatus','Escaneo detenido.')};
+$('write').onclick=async()=>{const v=$('payload').value.trim(),k=$('kind').value;if(!v){msg('writeStatus','Escribe primero un contenido.');return}if(!ok){msg('writeStatus','Web NFC no está disponible. Usa Chrome en Android mediante HTTPS.');return}try{if(k==='url'&&!/^https?:\/\//i.test(v))throw Error('La URL debe empezar por https:// o http://');const n=new NDEFReader();await n.write({records:[{recordType:k,data:v}]});msg('writeStatus','Contenido escrito correctamente.');add('Escritura · '+k,v)}catch(e){msg('writeStatus',e.name+': '+e.message)}};
+$('share').onclick=async()=>{const v=$('shareText').value.trim();if(!v){msg('shareStatus','Escribe un texto o enlace.');return}try{if(!navigator.share)throw Error('El menú de compartir no está disponible. Prueba Copiar.');await navigator.share({title:'Compartido desde NFC Studio',text:v});msg('shareStatus','Se abrió el menú de compartir de Android.')}catch(e){msg('shareStatus',e.name==='AbortError'?'Compartir cancelado.':e.message)}};
+$('copy').onclick=async()=>{const v=$('shareText').value.trim();if(!v){msg('shareStatus','Escribe algo para copiar.');return}try{await navigator.clipboard.writeText(v);msg('shareStatus','Copiado al portapapeles.')}catch(e){msg('shareStatus','No se pudo copiar. Comprueba HTTPS y los permisos.')}}
+$('clear').onclick=()=>{localStorage.removeItem('nfc-studio-history');render()};render();
+</script></body></html>
